@@ -256,6 +256,70 @@ const OBJECTS = [
     g.fillRect(150, 390, 500, 26);
     rr(g, 360, 400, 80, 100, 14); g.fill(); g.beginPath(); g.arc(400, 445, 14, 0, Math.PI * 2); g.fillStyle = '#3a2410'; g.fill(); g.fillRect(394, 450, 12, 30);
   } },
+  { name: 'Laptop', surf: 'glass', draw(g, R, hue) {
+    rr(g, 150, 170, 500, 330, 24); g.fillStyle = '#2a2e38'; g.fill();
+    rr(g, 172, 192, 456, 286, 12); g.fillStyle = lin(g, 172, 192, 628, 478, [[0, hsl(hue, 75, 60)], [1, hsl(hue + 70, 70, 40)]]); g.fill();
+    for (let i = 0; i < 3; i++) { rr(g, 200, 220 + i * 70, 180 + i * 40, 40, 10); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); }
+    g.fillStyle = lin(g, 0, 500, 0, 600, [[0, '#c9ced8'], [1, '#8f96a3']]);
+    g.beginPath(); g.moveTo(110, 520); g.lineTo(690, 520); g.lineTo(740, 600); g.lineTo(60, 600); g.closePath(); g.fill();
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 12; c++) { rr(g, 150 + c * 43 + r * 6, 532 + r * 20, 34, 14, 3); g.fillStyle = '#5d6370'; g.fill(); }
+    rr(g, 330, 580, 140, 12, 5); g.fillStyle = '#7b828f'; g.fill(); shine(g, 200, 192, 300, 286);
+  } },
+  { name: 'Game controller', surf: 'paint', draw(g, R, hue) {
+    g.fillStyle = lin(g, 120, 260, 680, 560, [[0, hsl(hue, 30, 30)], [1, hsl(hue, 30, 16)]]);
+    g.beginPath(); g.moveTo(200, 290); g.quadraticCurveTo(400, 240, 600, 290); g.quadraticCurveTo(720, 320, 700, 520); g.quadraticCurveTo(680, 600, 600, 560);
+    g.lineTo(530, 480); g.lineTo(270, 480); g.lineTo(200, 560); g.quadraticCurveTo(120, 600, 100, 520); g.quadraticCurveTo(80, 320, 200, 290); g.fill();
+    g.fillStyle = '#d8dbe2'; g.fillRect(205, 345, 30, 90); g.fillRect(175, 375, 90, 30);
+    [['#3ddc97', 560, 340], ['#ff5c5c', 610, 390], ['#46b9ff', 510, 390], ['#ffd23f', 560, 440]].forEach(([c, x, y]) => { g.beginPath(); g.arc(x, y, 22, 0, Math.PI * 2); g.fillStyle = c; g.fill(); });
+    for (const x of [330, 470]) { g.beginPath(); g.arc(x, 450, 38, 0, Math.PI * 2); g.fillStyle = '#111'; g.fill(); g.beginPath(); g.arc(x, 450, 26, 0, Math.PI * 2); g.fillStyle = '#3b3f48'; g.fill(); }
+  } },
+  { name: 'Headphones', surf: 'paint', draw(g, R, hue) {
+    g.lineWidth = 40; g.lineCap = 'round'; g.strokeStyle = hsl(hue, 60, 45); g.beginPath(); g.arc(400, 420, 230, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+    g.lineWidth = 16; g.strokeStyle = '#2a2e38'; g.beginPath(); g.arc(400, 420, 230, Math.PI * 1.1, Math.PI * 1.9); g.stroke();
+    for (const x of [180, 620]) {
+      rr(g, x - 70, 380, 140, 210, 60); g.fillStyle = lin(g, x - 70, 0, x + 70, 0, [[0, hsl(hue, 60, 35)], [1, hsl(hue, 60, 55)]]); g.fill();
+      rr(g, x - 50, 405, 100, 160, 45); g.fillStyle = '#20232b'; g.fill();
+      g.beginPath(); g.arc(x, 485, 28, 0, Math.PI * 2); g.fillStyle = hsl(hue + 40, 70, 60); g.fill();
+    }
+  } },
+  { name: 'Sunglasses', surf: 'glass', draw(g, R, hue) {
+    g.strokeStyle = '#1f2a44'; g.lineWidth = 16;
+    g.beginPath(); g.moveTo(90, 330); g.lineTo(40, 300); g.moveTo(710, 330); g.lineTo(760, 300); g.stroke();
+    for (const x of [235, 565]) {
+      rr(g, x - 150, 300, 300, 200, 70); g.fillStyle = '#1f2a44'; g.fill();
+      rr(g, x - 132, 318, 264, 164, 58); g.fillStyle = lin(g, x - 132, 318, x + 132, 482, [[0, hsl(hue, 80, 45)], [1, hsl(hue + 60, 80, 22)]]); g.fill();
+      shine(g, x - 110, 318, 200, 164);
+    }
+    rr(g, 370, 330, 60, 26, 12); g.fillStyle = '#1f2a44'; g.fill();
+  } },
+  { name: 'Football', surf: 'cloth', draw(g, R, hue) {
+    g.beginPath(); g.arc(400, 400, 290, 0, Math.PI * 2); g.fillStyle = rad(g, 400, 400, 40, 290, [[0, '#ffffff'], [1, '#cfd5de']], 320, 300); g.fill();
+    const pent = (x, y, r) => { g.beginPath(); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.closePath(); g.fillStyle = '#1f2a44'; g.fill(); };
+    pent(400, 400, 75); for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; pent(400 + Math.cos(a) * 205, 400 + Math.sin(a) * 205, 55); }
+    g.strokeStyle = '#9aa3b2'; g.lineWidth = 4; for (let i = 0; i < 5; i++) { const a = -Math.PI / 2 + i * 2 * Math.PI / 5; g.beginPath(); g.moveTo(400 + Math.cos(a) * 75, 400 + Math.sin(a) * 75); g.lineTo(400 + Math.cos(a) * 150, 400 + Math.sin(a) * 150); g.stroke(); }
+  } },
+  { name: 'Kettle', surf: 'metal', draw(g, R, hue) {
+    const body = lin(g, 180, 0, 620, 0, [[0, hsl(hue, 50, 35)], [0.4, hsl(hue, 60, 62)], [1, hsl(hue, 50, 30)]]);
+    g.lineWidth = 30; g.strokeStyle = '#2a2e38'; g.beginPath(); g.arc(400, 300, 150, Math.PI * 1.05, Math.PI * 1.95); g.stroke();
+    g.fillStyle = body; g.beginPath(); g.moveTo(240, 330); g.lineTo(560, 330); g.quadraticCurveTo(650, 500, 600, 660); g.lineTo(200, 660); g.quadraticCurveTo(150, 500, 240, 330); g.fill();
+    g.beginPath(); g.moveTo(600, 470); g.quadraticCurveTo(700, 430, 720, 360); g.lineTo(745, 370); g.quadraticCurveTo(720, 480, 620, 540); g.closePath(); g.fill();
+    rr(g, 330, 300, 140, 40, 14); g.fillStyle = '#2a2e38'; g.fill(); rr(g, 180, 650, 440, 30, 10); g.fill();
+  } },
+  { name: 'Rubber duck', surf: 'paint', draw(g, R, hue) {
+    g.fillStyle = rad(g, 400, 520, 40, 260, [[0, '#ffe680'], [1, '#f2b705']], 340, 440); g.beginPath(); g.ellipse(400, 520, 270, 170, 0, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.moveTo(640, 430); g.quadraticCurveTo(720, 380, 700, 470); g.quadraticCurveTo(690, 520, 640, 520); g.fill();
+    g.beginPath(); g.arc(330, 300, 140, 0, Math.PI * 2); g.fillStyle = rad(g, 330, 300, 20, 140, [[0, '#ffe680'], [1, '#f2b705']], 290, 250); g.fill();
+    g.fillStyle = '#ff8a1f'; g.beginPath(); g.ellipse(180, 330, 75, 34, 0.15, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(345, 265, 20, 0, Math.PI * 2); g.fillStyle = '#1f2a44'; g.fill(); g.beginPath(); g.arc(352, 258, 6, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill();
+    g.strokeStyle = '#e0a100'; g.lineWidth = 8; g.beginPath(); g.arc(470, 520, 110, Math.PI * 0.8, Math.PI * 1.6); g.stroke();
+  } },
+  { name: 'Bike helmet', surf: 'paint', draw(g, R, hue) {
+    g.fillStyle = lin(g, 120, 200, 680, 560, [[0, hsl(hue, 80, 58)], [1, hsl(hue, 80, 38)]]);
+    g.beginPath(); g.moveTo(110, 520); g.quadraticCurveTo(120, 200, 420, 190); g.quadraticCurveTo(700, 200, 700, 470); g.lineTo(640, 540); g.lineTo(120, 560); g.closePath(); g.fill();
+    g.fillStyle = '#1f2a44'; for (let i = 0; i < 4; i++) { g.beginPath(); g.ellipse(250 + i * 110, 300 + Math.abs(1.5 - i) * 25, 38, 70, -0.3 + i * 0.2, 0, Math.PI * 2); g.fill(); }
+    rr(g, 110, 520, 560, 40, 14); g.fillStyle = '#2a2e38'; g.fill();
+    g.strokeStyle = 'rgba(255,255,255,.8)'; g.lineWidth = 10; g.beginPath(); g.moveTo(160, 470); g.quadraticCurveTo(400, 420, 660, 460); g.stroke();
+  } },
 ];
 const DIRT = [ // what the object is covered in
   { name: 'mud', c: [[92, 64, 38], [120, 84, 50], [70, 50, 30]] },
@@ -263,6 +327,8 @@ const DIRT = [ // what the object is covered in
   { name: 'slime', c: [[96, 150, 52], [128, 178, 60], [70, 118, 40]] },
   { name: 'soot', c: [[52, 52, 56], [70, 70, 76], [36, 36, 40]] },
   { name: 'rust', c: [[160, 82, 34], [190, 104, 46], [128, 62, 26]] },
+  { name: 'paint', c: [[235, 64, 110], [60, 150, 235], [250, 205, 40], [70, 200, 120]] },
+  { name: 'tar', c: [[30, 30, 36], [48, 46, 52], [20, 20, 24]] },
 ];
 const STAIN = { glass: [120, 130, 140], cloth: [120, 98, 60], metal: [150, 90, 40], paint: [110, 104, 96], wood: [70, 52, 34] };
 
@@ -274,6 +340,7 @@ function makeLevel(n) {
   const hue = Math.floor(R() * 360);
   const clean = cv(S, S); const cg = clean.getContext('2d');
   obj.draw(cg, R, hue);
+  grain(cg, R, obj.surf);
   // alpha mask -> which grid cells belong to the object
   const a = cg.getImageData(0, 0, S, S).data;
   const inObj = new Uint8Array(G * G);
@@ -297,6 +364,24 @@ function makeLevel(n) {
   const base = cv(S, S), bg = base.getContext('2d'); // object with a soft floating shadow
   bg.shadowColor = 'rgba(20,40,80,.35)'; bg.shadowBlur = 28; bg.shadowOffsetY = 16; bg.drawImage(clean, 0, 0);
   return { n, obj, clean, base, layers, grids, phases, pi: 0, heavy, t: 0, done: false, startTotal: {}, dirtCol: dirt.c[0] };
+}
+function grain(g, R, surf) { // fine material texture so objects don't look like flat vector art
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  const n = surf === 'cloth' || surf === 'wood' ? 9000 : 5000;
+  for (let i = 0; i < n; i++) {
+    const dark = R() < 0.55;
+    g.fillStyle = dark ? `rgba(0,0,0,${0.03 + R() * 0.06})` : `rgba(255,255,255,${0.03 + R() * 0.07})`;
+    const s = surf === 'cloth' ? 3 : 2; g.fillRect(R() * S, R() * S, s, s);
+  }
+  if (surf === 'metal') { // brushed-metal streaks
+    for (let i = 0; i < 160; i++) { g.strokeStyle = `rgba(255,255,255,${R() * 0.06})`; g.lineWidth = 1; const y = R() * S; g.beginPath(); g.moveTo(0, y); g.lineTo(S, y + (R() - 0.5) * 40); g.stroke(); }
+  }
+  if (surf === 'wood') {
+    for (let i = 0; i < 60; i++) { g.strokeStyle = `rgba(60,30,10,${0.08 + R() * 0.1})`; g.lineWidth = 2 + R() * 3; const y = R() * S; g.beginPath(); g.moveTo(0, y); g.bezierCurveTo(S * 0.3, y + 15, S * 0.6, y - 15, S, y + 8); g.stroke(); }
+  }
+  // soft top light / bottom shade = rounder, more 3D look
+  g.fillStyle = lin(g, 0, 0, 0, S, [[0, 'rgba(255,255,255,.10)'], [0.55, 'rgba(255,255,255,0)'], [1, 'rgba(0,0,0,.18)']]); g.fillRect(0, 0, S, S);
+  g.restore();
 }
 function blob(g, R, x, y, r) { // irregular, smooth-edged blob
   const k = 9 + Math.floor(R() * 5), pts = [];
@@ -571,6 +656,29 @@ $('next').addEventListener('click', () => {
 $('triple').addEventListener('click', () => { ensureAudio(); showRewarded('triple'); });
 $('shopBtn').addEventListener('click', () => { if (!tripled) { collect(1); tripled = true; $('triple').style.display = 'none'; $('earn').textContent = 'collected'; } openShop(); });
 
+// ---------------------------------------------------------------- shelf (collection goal)
+const shelfThumbs = [];
+function shelfThumb(i, owned) {
+  const key = i + (owned ? 'o' : 'x');
+  if (shelfThumbs[key]) return shelfThumbs[key];
+  const c = cv(120, 120), g = c.getContext('2d'), t = cv(S, S), tg = t.getContext('2d');
+  OBJECTS[i].draw(tg, rng(i + 1), (i * 47) % 360);
+  if (!owned) { tg.globalCompositeOperation = 'source-atop'; tg.fillStyle = '#9aa6bd'; tg.fillRect(0, 0, S, S); }
+  g.drawImage(t, 0, 0, 120, 120);
+  return (shelfThumbs[key] = c.toDataURL());
+}
+function openShelf() {
+  const have = new Set(state.coll);
+  if (L && L.done) have.add(OBJECTS.indexOf(L.obj));
+  $('shelfInfo').textContent = `Cleaned ${have.size} of ${OBJECTS.length}. Grey ones are still waiting for you!`;
+  $('shelfGrid').innerHTML = OBJECTS.map((o, i) =>
+    `<div style="background:#eef6fb;border-radius:10px;padding:4px;text-align:center;font-size:10px;font-weight:700">
+       <img src="${shelfThumb(i, have.has(i))}" style="width:100%;display:block" alt="">${have.has(i) ? o.name : '?'}</div>`).join('');
+  $('end').style.display = 'none'; $('shelf').style.display = 'grid';
+}
+$('shelfBtn').addEventListener('click', () => { ensureAudio(); openShelf(); });
+$('shelfClose').addEventListener('click', () => { $('shelf').style.display = 'none'; if (L && L.done) $('end').style.display = 'grid'; });
+
 // ---------------------------------------------------------------- upgrades
 const UPS = [
   { k: 'size', name: 'Bigger sponge', desc: 'Clean a wider area', ic: '<svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="7" width="18" height="10" rx="3" fill="#ffd23f"/><rect x="3" y="13" width="18" height="4" rx="2" fill="#3ddc97"/></svg>', base: 60, mul: 1.75 },
@@ -790,8 +898,9 @@ window.__game = {
     return c;
   },
   sheet() { // all objects in one picture (for checking the art)
-    const c = cv(1400, 800), g = c.getContext('2d'); g.fillStyle = '#9fd5ef'; g.fillRect(0, 0, 1400, 800);
-    OBJECTS.forEach((o, i) => { const t = cv(S, S); o.draw(t.getContext('2d'), rng(i), (i * 47) % 360); g.drawImage(t, (i % 7) * 200, Math.floor(i / 7) * 400, 200, 200); const lv = makeLevel(i + 3); g.drawImage(lv.clean, (i % 7) * 200, Math.floor(i / 7) * 400 + 200, 200, 200); g.drawImage(lv.layers.scrub, (i % 7) * 200, Math.floor(i / 7) * 400 + 200, 200, 200); });
+    const cols = 6, rows = Math.ceil(OBJECTS.length / cols), c = cv(cols * 200, rows * 200), g = c.getContext('2d');
+    g.fillStyle = '#9fd5ef'; g.fillRect(0, 0, c.width, c.height);
+    OBJECTS.forEach((o, i) => { const lv = makeLevel(i + 1); g.drawImage(lv.base, (i % cols) * 200, Math.floor(i / cols) * 200, 200, 200); });
     return c.toDataURL('image/jpeg', 0.8);
   },
   autoClean() { for (let y = 20; y < S; y += 30) for (let x = 20; x < S; x += 30) stamp(x, y); },
