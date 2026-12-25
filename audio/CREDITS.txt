@@ -1,0 +1,5 @@
+﻿Sound effects scrub, spray, wipe, pop, sparkle: made for this game with ffmpeg noise/sine generators (original, no third-party audio).
+coin, unlock, win: "Level up, power up, Coin get (13 Sounds)" -- CC0 -- https://opengameart.org/content/level-up-power-up-coin-get-13-sounds
+pick: "Interface Sounds" by Kenney -- CC0 -- https://opengameart.org/content/interface-sounds
+music: "Happy Clappy Loop" -- CC0 -- https://opengameart.org/content/happy-clappy-loop
+washer: made for this game with ffmpeg noise generators.
